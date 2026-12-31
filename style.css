@@ -880,3 +880,361 @@ select:focus-visible {
 @media print {
   .side .savings { display: none !important; }
 }
+
+/* =========================================================
+   Theme: plum mobile-banking look
+   Deep plum header band holding the month and balance,
+   white rounded cards lifted over it, sans-serif type.
+   Layered on top of the base styles above; no layout logic changes.
+   ========================================================= */
+
+:root {
+  --brand-deep: #3a1240;
+  --brand: #4a1a50;
+  --brand-mid: #6b2a72;
+  --brand-glow: #8e3f95;
+  --on-brand: #ffffff;
+  --on-brand-soft: rgba(255, 255, 255, .74);
+
+  --bg: #f4f1f6;
+  --paper: #ffffff;
+  --paper-soft: #faf8fb;
+  --ink: #22172a;
+  --ink-soft: #5f5566;
+  --ink-faint: #958b9b;
+  --line: #ece6ef;
+  --line-strong: #ddd3e2;
+
+  --accent: #5a1f61;
+  --accent-ink: #ffffff;
+  --accent-soft: #f3e9f5;
+
+  --credit: #138a4b;
+  --credit-soft: #e5f6ec;
+  --credit-line: #bfe6cf;
+  --debit: #c0362f;
+  --debit-soft: #fdeceb;
+  --debit-line: #f3c6c3;
+
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow: 0 2px 6px rgba(58, 18, 64, .05), 0 10px 30px rgba(58, 18, 64, .07);
+  --shadow-lg: 0 24px 60px rgba(58, 18, 64, .28);
+
+  --font-serif: var(--font-sans);
+  --font-num: var(--font-sans);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-deep: #1e0a22;
+    --brand: #2c1031;
+    --brand-mid: #45184c;
+    --brand-glow: #5e2366;
+
+    --bg: #141016;
+    --paper: #1e1821;
+    --paper-soft: #241d28;
+    --ink: #f0eaf2;
+    --ink-soft: #bdb2c2;
+    --ink-faint: #8a7f90;
+    --line: #2f2733;
+    --line-strong: #3d3342;
+
+    --accent: #d7a6dd;
+    --accent-ink: #22102a;
+    --accent-soft: #33223a;
+
+    --credit: #4cc585;
+    --credit-soft: #173323;
+    --credit-line: #245a3d;
+    --debit: #f07b73;
+    --debit-soft: #3a1f1d;
+    --debit-line: #6a2f2b;
+
+    --shadow: 0 2px 10px rgba(0, 0, 0, .35);
+  }
+}
+
+body { overflow-x: clip; }
+
+.page { padding-top: 0; }
+
+/* ---------- Header band ---------- */
+
+.hero {
+  position: relative;
+  color: var(--on-brand);
+  padding: 22px 0 78px;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(120% 140% at 100% 0%, var(--brand-glow) 0%, transparent 55%),
+    linear-gradient(160deg, var(--brand-mid) 0%, var(--brand) 45%, var(--brand-deep) 100%);
+  border-radius: 0 0 32px 32px;
+}
+
+.site-header {
+  border-bottom: 0;
+  padding-bottom: 6px;
+  margin-bottom: 18px;
+  align-items: center;
+}
+
+.brand-name {
+  color: var(--on-brand-soft);
+  font-size: 12px;
+  letter-spacing: .16em;
+}
+
+.brand-title {
+  color: var(--on-brand);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.hero .btn-add {
+  background: #ffffff;
+  color: #4a1a50;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .18);
+}
+.hero .btn-add:hover { filter: none; background: #f6eef7; }
+
+.hero .notice {
+  background: rgba(255, 255, 255, .1);
+  border-color: rgba(255, 255, 255, .22);
+  color: var(--on-brand);
+  border-radius: 14px;
+}
+.hero .notice-sample strong { color: #ffd98a; }
+.hero .notice .btn-outline {
+  background: rgba(255, 255, 255, .14);
+  border-color: rgba(255, 255, 255, .35);
+  color: var(--on-brand);
+  border-radius: 999px;
+}
+.hero .notice .btn-outline:hover { background: rgba(255, 255, 255, .24); }
+.hero .notice-danger { background: rgba(192, 54, 47, .35); color: #fff; }
+
+.month-bar { margin: 6px 0 0; }
+
+.month-label {
+  color: var(--on-brand);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.hero .month-step {
+  color: var(--on-brand-soft);
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 999px;
+}
+.hero .month-step:hover { background: rgba(255, 255, 255, .18); color: var(--on-brand); }
+
+.hero .month-select {
+  background-color: rgba(255, 255, 255, .12);
+  border-color: rgba(255, 255, 255, .25);
+  color: var(--on-brand);
+  background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%);
+}
+.hero .month-select option { color: #22172a; background: #fff; }
+
+/* ---------- Summary: cards lifted over the band ---------- */
+
+.summary {
+  position: relative;
+  margin-top: -58px;
+  gap: 14px;
+}
+
+.summary-card {
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+}
+
+.summary-label { letter-spacing: .04em; font-size: 12px; }
+
+.summary-value {
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.summary-net { position: relative; overflow: hidden; }
+.summary-net.is-plus,
+.summary-net.is-minus { border: 0; }
+.summary-net.is-plus { background: var(--paper); box-shadow: inset 5px 0 0 var(--credit), var(--shadow); }
+.summary-net.is-minus { background: var(--paper); box-shadow: inset 5px 0 0 var(--debit), var(--shadow); }
+
+.net-verdict {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  font-size: 12.5px;
+}
+.summary-net.is-plus .net-verdict { background: var(--credit-soft); }
+.summary-net.is-minus .net-verdict { background: var(--debit-soft); }
+
+/* ---------- Panels ---------- */
+
+.panel {
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 22px;
+}
+
+.panel-title { font-size: 17px; font-weight: 700; }
+
+.field label { letter-spacing: .04em; }
+
+.field input,
+.field select {
+  border-radius: 12px;
+  background: var(--paper-soft);
+  border-color: var(--line-strong);
+}
+.field input:focus,
+.field select:focus { border-color: var(--accent); background: var(--paper); }
+
+.btn { border-radius: 12px; }
+.btn-primary { background: var(--accent); }
+.btn-outline { color: var(--accent); border-color: var(--line-strong); }
+.btn-outline:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+.filters { border-bottom-color: var(--line); }
+
+/* ---------- Transactions ---------- */
+
+.tx-table th {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-bottom: 0;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.tx-table th:first-child { border-radius: 10px 0 0 10px; }
+.tx-table th:last-child { border-radius: 0 10px 10px 0; }
+
+.tx-table tbody tr:hover td { background: var(--accent-soft); }
+
+.tx-amount { font-weight: 700; }
+
+.badge { border-radius: 999px; }
+
+.list-footer { border-top-color: var(--line); }
+
+/* ---------- Accounts ---------- */
+
+.account-item {
+  border: 0;
+  background: var(--paper-soft);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.account-item.is-active { box-shadow: 0 0 0 2px var(--accent); }
+
+.account-rows { font-family: var(--font-sans); }
+
+/* ---------- Savings: the plum "card" ---------- */
+
+.panel.savings {
+  color: var(--on-brand);
+  background:
+    radial-gradient(140% 120% at 100% 0%, var(--brand-glow) 0%, transparent 55%),
+    linear-gradient(150deg, var(--brand-mid) 0%, var(--brand) 55%, var(--brand-deep) 100%);
+  box-shadow: 0 14px 34px rgba(58, 18, 64, .3);
+}
+
+.savings .panel-title { color: var(--on-brand); }
+.savings .panel-sub { color: var(--on-brand-soft); }
+
+.savings #savingsToggleBtn {
+  color: var(--on-brand);
+  background: rgba(255, 255, 255, .14);
+  border-radius: 999px;
+}
+.savings #savingsToggleBtn:hover { background: rgba(255, 255, 255, .24); }
+
+.savings-total { color: var(--on-brand); font-size: 30px; font-weight: 700; }
+.savings-total.is-hidden { color: var(--on-brand-soft); }
+.savings-meta { color: var(--on-brand-soft); }
+
+.savings-actions .btn {
+  background: rgba(255, 255, 255, .14);
+  border-color: rgba(255, 255, 255, .28);
+  color: var(--on-brand);
+  border-radius: 999px;
+}
+.savings-actions .btn:hover { background: rgba(255, 255, 255, .24); }
+
+.savings-form,
+.savings-form.is-out {
+  background: var(--paper);
+  color: var(--ink);
+  border: 0;
+  border-radius: 16px;
+}
+.savings-form.is-out .savings-form-title { color: var(--debit); }
+.savings-form:not(.is-out) .savings-form-title { color: var(--credit); }
+
+.savings-history-title { color: var(--on-brand-soft); }
+.savings-item { border-bottom-color: rgba(255, 255, 255, .14); }
+.savings-item-date { color: var(--on-brand-soft); }
+.savings-item-amount { font-family: var(--font-sans); font-weight: 700; }
+.savings-item-amount.is-credit { color: #9ff0c1; }
+.savings-item-amount.is-debit { color: #ffb3ad; }
+.savings .savings-remove { color: var(--on-brand-soft); }
+.savings .savings-remove:hover { background: rgba(255, 255, 255, .16); color: var(--on-brand); }
+.savings .link-btn { color: var(--on-brand); }
+
+/* ---------- Dialogs & toast ---------- */
+
+.modal-backdrop { background: rgba(30, 8, 34, .55); }
+.modal-dialog { border-radius: 24px; }
+.modal-head h2 { font-weight: 700; font-size: 20px; }
+.type-option span { border-radius: 14px; }
+.chip.is-selected { background: var(--accent); border-color: var(--accent); }
+.toast { background: var(--brand-deep); color: #fff; border-radius: 999px; padding: 12px 20px; }
+
+/* ---------- Responsive tweaks for the theme ---------- */
+
+@media (max-width: 760px) {
+  .hero { padding: 16px 0 70px; }
+  .hero::before { border-radius: 0 0 26px 26px; }
+  .brand-title { font-size: 22px; }
+  .month-label { font-size: 24px; }
+  .summary { margin-top: -54px; }
+  .tx-table th:first-child,
+  .tx-table th:last-child { border-radius: 0; }
+  .tx-table tr { border: 0; background: var(--paper-soft); border-radius: 16px; }
+  .modal-dialog { border-radius: 24px 24px 0 0; }
+}
+
+@media (max-width: 420px) {
+  .brand-title { font-size: 20px; }
+}
+
+@media print {
+  .hero { color: #000; padding-bottom: 0; }
+  .hero::before { display: none; }
+  .brand-title, .month-label { color: #000; }
+  .summary { margin-top: 0; }
+  .panel.savings { display: none !important; }
+}
